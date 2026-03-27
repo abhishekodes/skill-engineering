@@ -1,0 +1,20 @@
+{
+  "name": "skill-engineering",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:web": "cd web && yarn build",
+    "build:server": "cd server && yarn build",
+    "build": "yarn build:web && yarn build:server",
+    "start": "pm2 start ecosystem.config.js",
+    "stop": "pm2 stop ecosystem.config.js",
+    "restart": "pm2 restart ecosystem.config.js",
+    "logs": "pm2 logs",
+    "dev:web": "cd web && yarn dev",
+    "dev:server": "cd server && yarn start:dev",
+    "dev": "concurrently \"yarn dev:server\" \"yarn dev:web\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
